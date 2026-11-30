@@ -7,13 +7,13 @@ describe('authentication and role routing', () => {
 
   it('redirects a signed-out user to login', async () => {
     renderApp('/student/learning')
-    expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /Learn securely/i })).toBeInTheDocument()
   })
 
   it('restores a session reported by the server', async () => {
     setSession('student')
     renderApp('/student/learning')
-    expect(await screen.findByRole('heading', { name: /Build skills before your next assessment/i })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Learning materials', level: 1 })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'student navigation' })).toBeInTheDocument()
   })
 
@@ -31,7 +31,7 @@ describe('authentication and role routing', () => {
 
   it('offers Google sign-in instead of a password form', async () => {
     renderApp('/login')
-    expect(await screen.findByRole('button', { name: /Continue with Google/i })).toBeEnabled()
+    expect(await screen.findByRole('button', { name: /Sign in with college Google account/i })).toBeEnabled()
     expect(screen.queryByLabelText(/password/i)).not.toBeInTheDocument()
   })
 })

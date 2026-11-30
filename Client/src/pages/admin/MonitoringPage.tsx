@@ -28,19 +28,19 @@ export function MonitoringPage() {
     <div className="space-y-6">
       <div>
         <p className="eyebrow">Operational control</p>
-        <h2 className="page-heading">Assessment monitoring</h2>
+        <h1 className="page-heading">Assessment monitoring</h1>
         <p className="mt-2 max-w-2xl text-secondary">
           Take attendance of students in the test portal, start their test, and supervise attempts and labs as they run.
         </p>
       </div>
-      <div role="tablist" aria-label="Monitoring views" className="flex gap-1 rounded-lg border border-border bg-white p-1">
+      <div role="tablist" aria-label="Monitoring views" className="segmented">
         {tabs.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`flex min-h-10 flex-1 items-center justify-center gap-2 rounded-md text-sm font-semibold transition ${tab === id ? 'bg-primary text-white' : 'text-secondary hover:bg-subtle'}`}
+            className="segmented-item"
           >
             <Icon className="h-4 w-4" />
             {label}
@@ -142,7 +142,7 @@ function LobbyPanel() {
       </div>
 
       {results && (
-        <div role="alert" className="border-b border-red-200 bg-red-50 p-4 text-sm text-red-900">
+        <div role="alert" className="border-b border-border bg-danger-light p-4 text-sm text-danger">
           <p className="font-semibold">{results.title}: some students need attention</p>
           <ul className="mt-2 space-y-1">
             {results.items.map((r) => (
@@ -410,14 +410,14 @@ function AttemptDetails({ attempt, onRestartLab }: { attempt: AttemptView; onRes
   const active = attempt.status === 'in_progress'
   return (
     <div className="space-y-5 text-sm">
-      <dl className="grid grid-cols-2 gap-3 rounded-lg bg-app p-4">
+      <dl className="grid grid-cols-2 gap-3 rounded-lg bg-faint p-4">
         <Detail label="Status" value={<StatusBadge tone={outcome.tone}>{outcome.label}</StatusBadge>} />
         <Detail label="Score" value={`${attempt.score} / ${attempt.maxScore} (pass ${attempt.passScore})`} />
         <Detail label="Started" value={formatDateTime(attempt.startedAt ?? undefined)} />
         <Detail label="Deadline" value={formatDateTime(attempt.deadlineAt ?? undefined)} />
         <Detail label="Ended" value={formatDateTime(attempt.endedAt ?? undefined)} />
       </dl>
-      {attempt.reason && <p className="rounded-lg bg-app p-3 text-secondary">{attempt.reason}</p>}
+      {attempt.reason && <p className="rounded-lg bg-faint p-3 text-secondary">{attempt.reason}</p>}
       {(attempt.questions ?? []).map((q, index) => (
         <section key={q.id} className="rounded-lg border border-border p-4">
           <h3 className="font-semibold text-strong">
