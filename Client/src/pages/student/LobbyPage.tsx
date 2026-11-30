@@ -38,7 +38,7 @@ export function LobbyPage() {
       <div className="space-y-5">
         {back}
         <section className="surface p-6">
-          <h2 className="page-heading">The test portal is not open to you</h2>
+          <h1 className="page-heading">The test portal is not open to you</h1>
           <p className="mt-2 text-secondary">
             {data.status === 'cooldown'
               ? `You can retake after ${formatDateTime(data.cooldownUntil ?? undefined)}.`
@@ -62,7 +62,7 @@ export function LobbyPage() {
             You are in the test portal
           </span>
         </div>
-        <h2 className="page-heading mt-4">{data.assessment?.title}</h2>
+        <h1 className="page-heading mt-4">{data.assessment?.title}</h1>
         <p className="mt-2 max-w-2xl text-secondary">
           Keep this page open. When the administrator starts the test, your questions open automatically.
         </p>
@@ -84,7 +84,7 @@ export function LobbyPage() {
 
 function Step({ done, icon, title, detail }: { done: boolean; icon: React.ReactNode; title: string; detail: string }) {
   return (
-    <div className={`flex items-start gap-3 rounded-lg border p-4 ${done ? 'border-emerald-200 bg-emerald-50' : 'border-border bg-app'}`}>
+    <div className={`flex items-start gap-3 rounded-lg border p-4 ${done ? 'border-transparent bg-success-light' : 'border-border bg-faint'}`}>
       <div className={done ? 'text-success' : 'text-primary'}>{icon}</div>
       <div>
         <p className="font-semibold text-strong">{title}</p>

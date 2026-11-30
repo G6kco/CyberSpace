@@ -35,7 +35,7 @@ export function LevelsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Level builder</p>
-          <h2 className="page-heading">Levels</h2>
+          <h1 className="page-heading">Levels</h1>
           <p className="mt-2 max-w-2xl text-secondary">
             Students take levels in this order. A level is a bank of scenario questions; each student is dealt a set number of them at random, each with its own lab and files.
           </p>
@@ -53,7 +53,7 @@ export function LevelsPage() {
           {levels.map((level) => (
             <li key={level.id}>
               <Link to={`/admin/levels/${level.id}`} className="flex flex-wrap items-center gap-x-6 gap-y-2 p-4 hover:bg-subtle sm:px-5">
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-app font-semibold text-strong">{level.sequence}</span>
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-faint font-semibold text-strong">{level.sequence}</span>
                 <div className="min-w-48 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-strong">{level.name}</span>

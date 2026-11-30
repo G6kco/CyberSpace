@@ -55,7 +55,7 @@ export function AssessmentWorkspacePage() {
           <ArrowLeft className="h-4 w-4" />
           Assessments
         </Link>
-        <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900">
+        <div className="flex items-center gap-2 rounded-lg bg-warning-light px-4 py-2 text-sm font-medium text-warning">
           <AlertTriangle className="h-4 w-4" />
           Attack only the target IPs you are given
         </div>
@@ -71,7 +71,7 @@ export function AssessmentWorkspacePage() {
         </div>
         <Stat label="Score" value={`${attempt.score} / ${attempt.maxScore}`} detail={`Pass ${attempt.passScore}`} />
         <Stat label="Flags" value={`${solved} / ${totalFlags}`} detail="solved" />
-        <div className={`rounded-lg border px-4 py-2 text-center ${remaining < 5 * 60000 ? 'border-red-200 bg-red-50' : 'border-border bg-app'}`}>
+        <div className={`rounded-lg border px-4 py-2 text-center ${remaining < 5 * 60000 ? 'border-transparent bg-danger-light text-danger' : 'border-border bg-faint'}`}>
           <div className="text-xs font-semibold uppercase tracking-wide text-secondary">Time remaining</div>
           <div className="mt-1 flex items-center justify-center gap-2 font-mono text-lg font-semibold text-strong" aria-live="off">
             <Clock3 className="h-4 w-4 text-primary" />
@@ -124,7 +124,7 @@ export function AssessmentWorkspacePage() {
 
 function Stat({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
-    <div className="rounded-lg border border-border bg-app px-4 py-2 text-center">
+    <div className="rounded-lg border border-border bg-faint px-4 py-2 text-center">
       <div className="text-xs font-semibold uppercase tracking-wide text-secondary">{label}</div>
       <div className="mt-1 text-lg font-semibold text-strong">{value}</div>
       <div className="text-xs text-secondary">{detail}</div>
@@ -151,7 +151,7 @@ function QuestionCard({ attemptId, question, label, onChange }: { attemptId: num
         {question.pool === 'wireshark' && question.hasPcap && (
           <a
             href={studentApi.pcapUrl(attemptId, question.id)}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3.5 text-sm font-semibold text-strong hover:bg-subtle"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong px-5 text-sm font-semibold text-strong hover:bg-subtle"
           >
             <Download className="h-4 w-4" />
             Download capture file
@@ -163,7 +163,7 @@ function QuestionCard({ attemptId, question, label, onChange }: { attemptId: num
               <li key={file.id}>
                 <a
                   href={studentApi.fileUrl(attemptId, file.id)}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3.5 text-sm font-semibold text-strong hover:bg-subtle"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-strong px-5 text-sm font-semibold text-strong hover:bg-subtle"
                 >
                   <Download className="h-4 w-4" />
                   {file.name}
@@ -188,7 +188,7 @@ function QuestionCard({ attemptId, question, label, onChange }: { attemptId: num
 function TargetPanel({ lab }: { lab: LabView | null }) {
   const state = labLabel(lab?.status)
   return (
-    <div className="rounded-lg border border-border bg-app p-4">
+    <div className="rounded-lg border border-border bg-faint p-4">
       <div className="flex items-center justify-between">
         <span className="text-sm text-secondary">Target</span>
         <StatusBadge tone={state.tone}>{state.label}</StatusBadge>
@@ -230,7 +230,7 @@ function FlagForm({ attemptId, flag, label, onChange }: { attemptId: number; fla
   }
 
   return (
-    <form onSubmit={submit} className={`rounded-lg border p-3 ${flag.solved ? 'border-emerald-200 bg-emerald-50' : 'border-border'}`}>
+    <form onSubmit={submit} className={`rounded-lg border p-3 ${flag.solved ? 'border-transparent bg-success-light' : 'border-border'}`}>
       <div className="flex items-start justify-between gap-3">
         <label htmlFor={inputId} className="text-sm font-medium text-strong">
           {label}: {flag.prompt}
@@ -283,7 +283,7 @@ function AttemptResult({ attempt }: { attempt: AttemptView }) {
           <StatusBadge tone={outcome.tone}>{outcome.label}</StatusBadge>
           <span className="text-sm text-secondary">{attempt.level}</span>
         </div>
-        <h2 className="page-heading mt-4">{attempt.title}</h2>
+        <h1 className="page-heading mt-4">{attempt.title}</h1>
         <dl className="mt-6 grid gap-4 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-secondary">Score</dt>
@@ -300,7 +300,7 @@ function AttemptResult({ attempt }: { attempt: AttemptView }) {
             <dd className="mt-1 font-medium">{formatDateTime(attempt.endedAt ?? undefined)}</dd>
           </div>
         </dl>
-        {attempt.reason && <p className="mt-6 rounded-lg bg-app p-4 text-sm text-secondary">{attempt.reason}</p>}
+        {attempt.reason && <p className="mt-6 rounded-lg bg-faint p-4 text-sm text-secondary">{attempt.reason}</p>}
         {outcome.label === 'Not passed' || attempt.status === 'revoked' ? (
           <p className="mt-4 text-sm text-secondary">You can book a new slot after the one-day cooldown.</p>
         ) : null}

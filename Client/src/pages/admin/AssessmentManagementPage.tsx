@@ -30,7 +30,7 @@ export function AssessmentManagementPage() {
     <div className="space-y-6">
       <div>
         <p className="eyebrow">Assessment catalogue</p>
-        <h2 className="page-heading">Question bank</h2>
+        <h1 className="page-heading">Question bank</h1>
         <p className="mt-2 max-w-2xl text-secondary">
           Every published level's questions. Level 1 deals one random question per pool; a built level deals its set number of random scenarios. Expected answers are stored as keyed hashes and are never shown. Build and edit levels under Levels.
         </p>
@@ -89,7 +89,7 @@ function AssessmentBank({ assessment, search, pool }: { assessment: BankAssessme
         </dl>
       </header>
       {missing.length > 0 && (
-        <div role="alert" className="flex items-start gap-3 border-b border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div role="alert" className="flex items-start gap-3 border-b border-border bg-warning-light p-4 text-sm text-warning">
           <FileWarning className="mt-0.5 h-5 w-5 shrink-0" />
           <p>
             {missing.length} capture file(s) are missing from the server's capture directory:{' '}

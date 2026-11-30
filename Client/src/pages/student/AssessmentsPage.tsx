@@ -20,7 +20,7 @@ export function AssessmentsPage() {
     <div className="space-y-6">
       <div>
         <p className="eyebrow">Level assessments</p>
-        <h2 className="page-heading">Your assessments</h2>
+        <h1 className="page-heading">Your assessments</h1>
         <p className="mt-2 max-w-2xl text-secondary">
           Each level is one practical sitting: a Wireshark capture to analyse and an Nmap target to scan. Pass a
           level to unlock the next one.
@@ -87,7 +87,7 @@ function StatusCard({ overview, onEnter }: { overview: StudentOverview; onEnter:
         <p>Return to your workspace. The timer keeps running while you are away.</p>
         <Link
           to={`/student/attempts/${overview.activeAttemptId}`}
-          className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-semibold text-white hover:bg-primary-dark"
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-dark"
         >
           Resume assessment
           <ArrowRight className="h-4 w-4" />
@@ -135,7 +135,7 @@ function StatusCard({ overview, onEnter }: { overview: StudentOverview; onEnter:
             <li>3. {assessment.questionsPerAttempt ? `You get ${assessment.questionsPerAttempt} random scenario questions; some have their own target to attack or files to download.` : 'You get one Wireshark and one Nmap question.'} Submit each answer as you find it.</li>
           </ol>
         </div>
-        <div className="flex flex-col justify-center rounded-lg bg-app p-4">
+        <div className="flex flex-col justify-center rounded-lg bg-faint p-4">
           {overview.status === 'cooldown' ? (
             <>
               <p className="flex items-center gap-2 text-sm font-semibold text-strong">
@@ -162,8 +162,8 @@ function StatusCard({ overview, onEnter }: { overview: StudentOverview; onEnter:
 
 function Banner({ icon, title, tone, children }: { icon: React.ReactNode; title: string; tone: 'info' | 'success' | 'neutral'; children: React.ReactNode }) {
   const colors = {
-    info: 'border-blue-200 bg-primary-light text-blue-900',
-    success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+    info: 'border-transparent bg-info-light text-info',
+    success: 'border-transparent bg-success-light text-success',
     neutral: 'border-border bg-white text-strong',
   }[tone]
   return (
