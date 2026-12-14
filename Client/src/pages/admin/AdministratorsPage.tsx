@@ -47,7 +47,7 @@ export function AdministratorsPage() {
     <div className="space-y-6">
       <div>
         <p className="eyebrow">Accounts</p>
-        <h2 className="page-heading">Administrators</h2>
+        <h1 className="page-heading">Administrators</h1>
         <p className="mt-2 max-w-2xl text-secondary">Administrators sign in with Google like students. Add each one here before their first sign-in.</p>
       </div>
 

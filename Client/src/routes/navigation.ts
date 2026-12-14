@@ -3,13 +3,13 @@ import type { Role } from '../types/domain'
 
 export const navigation = {
   student: [
-    { label: 'Learning Materials', to: '/student/learning', icon: BookOpen },
+    { label: 'Learning materials', to: '/student/learning', icon: BookOpen },
     { label: 'Assessments', to: '/student/assessments', icon: ClipboardCheck },
   ],
   admin: [
-    { label: 'Assessment Monitoring', to: '/admin/monitoring', icon: MonitorCog },
+    { label: 'Monitoring', to: '/admin/monitoring', icon: MonitorCog },
     { label: 'Levels', to: '/admin/levels', icon: Layers },
-    { label: 'Question Bank', to: '/admin/assessments', icon: ShieldCheck },
+    { label: 'Question bank', to: '/admin/assessments', icon: ShieldCheck },
     { label: 'Students', to: '/admin/students', icon: Users },
     { label: 'Administrators', to: '/admin/administrators', icon: UserCog },
   ],

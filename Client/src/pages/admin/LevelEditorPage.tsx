@@ -73,7 +73,7 @@ export function LevelEditorPage() {
             <StatusBadge tone="info">Level {level.sequence}</StatusBadge>
             <StatusBadge tone={level.status === 'published' ? 'success' : 'neutral'}>{level.status === 'published' ? 'Published' : 'Draft'}</StatusBadge>
           </div>
-          <h2 className="page-heading mt-2">{level.name}</h2>
+          <h1 className="page-heading mt-2">{level.name}</h1>
           <p className="mt-1 text-secondary">{level.title}</p>
         </div>
         {level.built && (
@@ -268,7 +268,7 @@ function QuestionCard({
         </ol>
         <div className="flex flex-wrap items-center gap-2">
           {question.files.map((file) => (
-            <span key={file.id} className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 ${file.present ? 'border-border' : 'border-amber-300 bg-amber-50'}`}>
+            <span key={file.id} className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 ${file.present ? 'border-border' : 'border-transparent bg-warning-light text-warning'}`}>
               <a href={levelsApi.fileUrl(level.id, question.id, file.id)} className="inline-flex items-center gap-1.5 font-medium text-strong hover:text-primary">
                 <Download className="h-4 w-4" />
                 {file.name}
@@ -316,7 +316,7 @@ function Summary({ label, value, detail, warn }: { label: string; value: string;
 }
 
 function Notice({ icon, tone = 'info', children }: { icon: React.ReactNode; tone?: 'info' | 'warning'; children: React.ReactNode }) {
-  const style = tone === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-border bg-app text-secondary'
+  const style = tone === 'warning' ? 'border-transparent bg-warning-light text-warning' : 'border-border bg-faint text-secondary'
   return (
     <div role={tone === 'warning' ? 'alert' : 'note'} className={`flex items-start gap-3 rounded-lg border p-4 text-sm ${style}`}>
       <span className="mt-0.5 shrink-0">{icon}</span>

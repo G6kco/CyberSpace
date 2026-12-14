@@ -31,7 +31,7 @@ export function StudentsPage() {
     <div className="space-y-6">
       <div>
         <p className="eyebrow">Student records</p>
-        <h2 className="page-heading">Students</h2>
+        <h1 className="page-heading">Students</h1>
         <p className="mt-2 max-w-2xl text-secondary">Level progress, latest attempt, and retake cooldown for every student account.</p>
       </div>
       <StudentImport onImported={() => setReload((n) => n + 1)} />

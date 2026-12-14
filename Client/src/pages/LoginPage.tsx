@@ -1,19 +1,25 @@
-import { LockKeyhole, ShieldCheck } from 'lucide-react'
+import { LockKeyhole } from 'lucide-react'
 import { Navigate } from 'react-router-dom'
-import { Button } from '../components/ui/Button'
+import { LogoMark, Logo } from '../components/ui/Logo'
 import { useAuth } from '../features/auth/AuthContext'
 import { roleLanding } from '../routes/navigation'
 
 function GoogleMark() {
   return (
-    <svg className="h-4 w-4" viewBox="0 0 48 48" aria-hidden="true">
-      <path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z" />
-      <path fill="#34A853" d="M24 46c6 0 11-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.5v5.7C8.1 41.1 15.4 46 24 46z" />
-      <path fill="#FBBC05" d="M11.7 28.1c-.4-1.3-.7-2.7-.7-4.1s.3-2.8.7-4.1v-5.7H4.5C2.9 17.3 2 20.5 2 24s.9 6.7 2.5 9.8l7.2-5.7z" />
-      <path fill="#EA4335" d="M24 10.4c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 3.9 29.9 2 24 2 15.4 2 8.1 6.9 4.5 14.2l7.2 5.7c1.7-5.2 6.6-9.5 12.3-9.5z" />
+    <svg className="h-3.5 w-3.5" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z" />
+      <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z" />
+      <path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z" />
+      <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z" />
     </svg>
   )
 }
+
+const features = [
+  { title: 'Learning materials', text: 'Structured lessons with tracked progress and prerequisites' },
+  { title: 'Assessments', text: 'Graded work inside isolated lab environments' },
+  { title: 'Controlled access', text: 'Limited to approved academic activities' },
+]
 
 export function LoginPage() {
   const { user, loading, error, signIn } = useAuth()
@@ -21,82 +27,66 @@ export function LoginPage() {
   if (user) return <Navigate to={roleLanding[user.role]} replace />
 
   return (
-    <div className="grid min-h-screen bg-white lg:grid-cols-[0.9fr_1.1fr]">
-      <section className="hidden bg-sidebar px-12 py-10 text-white lg:flex lg:flex-col">
-        <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-lg bg-primary">
-            <ShieldCheck className="h-6 w-6" />
-          </div>
-          <div>
-            <div className="text-lg font-semibold">CyberSpace</div>
-            <div className="text-xs text-slate-400">College security lab</div>
-          </div>
-        </div>
-        <div className="my-auto max-w-xl">
-          <div className="mb-7 grid h-14 w-14 place-items-center rounded-xl border border-slate-700 bg-slate-800">
-            <LockKeyhole className="h-7 w-7 text-blue-300" />
-          </div>
-          <h1 className="max-w-lg text-4xl font-semibold leading-tight tracking-tight">
-            Learn securely. Assess confidently.
+    <div className="flex min-h-screen flex-col gap-12 bg-white px-4 py-8 sm:px-8 lg:px-16 lg:py-10">
+      <header className="flex items-center justify-between gap-4">
+        <Logo size={30} />
+        <span className="text-sm text-secondary">College Security Lab</span>
+      </header>
+
+      <div className="flex flex-1 flex-wrap items-center gap-16">
+        <main className="flex min-w-0 max-w-[540px] flex-[1_1_460px] flex-col gap-8">
+          <span className="inline-flex h-8 items-center gap-2 self-start rounded-full bg-subtle px-3.5 text-[13px] font-semibold">
+            <LockKeyhole className="h-3.5 w-3.5" aria-hidden="true" />
+            Authorized college access only
+          </span>
+          <h1 className="text-[2.125rem] leading-[1.1] font-semibold tracking-[-0.035em] sm:text-[2.75rem]">
+            Learn securely.<br />Assess with confidence.
           </h1>
-          <p className="mt-5 max-w-lg text-lg leading-8 text-slate-300">
-            A controlled learning and assessment workspace for authorized college
-            cybersecurity training.
+          <p className="max-w-[420px] text-[15px] leading-relaxed text-secondary">
+            A controlled learning and assessment workspace for authorized college cybersecurity training.
           </p>
-          <div className="mt-10 border-l-2 border-primary pl-4 text-sm leading-6 text-slate-400">
-            All assessment environments shown in this prototype are isolated
-            simulations. Use is limited to approved academic activities.
-          </div>
-        </div>
-        <p className="text-xs text-slate-500">Authorized college access only</p>
-      </section>
-
-      <main className="flex items-center justify-center bg-app px-5 py-10 sm:px-8">
-        <div className="w-full max-w-md">
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <div className="grid h-10 w-10 place-items-center rounded-lg bg-primary text-white">
-              <ShieldCheck className="h-6 w-6" />
-            </div>
-            <div>
-              <div className="font-semibold text-strong">CyberSpace</div>
-              <div className="text-xs text-secondary">College security lab</div>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-border bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="text-2xl font-semibold tracking-tight text-strong">
-              Welcome back
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-secondary">
-              Sign in with your college Google account to reach your learning
-              workspace.
-            </p>
-
+          <div className="flex max-w-[380px] flex-col gap-4">
             {error && (
-              <p className="mt-5 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-danger" role="alert">
+              <p className="rounded-xl bg-danger-light px-4 py-3 text-[13px] font-semibold text-danger" role="alert">
                 {error}
               </p>
             )}
-
-            <Button
+            <button
               type="button"
-              variant="secondary"
               onClick={signIn}
               disabled={loading}
-              className="mt-7 w-full"
+              className="flex h-13 items-center justify-center gap-3 rounded-full bg-primary px-6 text-[15px] font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <GoogleMark />
-              Continue with Google
-            </Button>
-
-            <p className="mt-6 border-t border-border pt-5 text-xs leading-5 text-secondary">
-              Access is limited to accounts on your college's Google Workspace
-              domain. Your account must already be registered by an
-              administrator before you can sign in.
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-white"><GoogleMark /></span>
+              Sign in with college Google account
+            </button>
+            <p className="text-[13px] leading-relaxed text-secondary">
+              Access is limited to your college's Google Workspace domain. Your account must be registered by an administrator.
             </p>
           </div>
+        </main>
+
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col items-center gap-2">
+          <svg aria-hidden="true" width="340" height="340" viewBox="0 0 32 32" className="h-auto max-w-[min(100%,340px)]">
+            <path d="M21.66 10.34A8 8 0 1 0 21.66 21.66" fill="none" stroke="#EDEDED" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M24.5 7.5A12 12 0 1 0 24.5 24.5" fill="none" stroke="#F4F4F4" strokeWidth="0.6" strokeLinecap="round" />
+            <circle cx="16" cy="16" r="2.2" className="fill-accent" />
+          </svg>
+          <ul className="w-full max-w-[400px] border-t border-border">
+            {features.map((item) => (
+              <li key={item.title} className="flex flex-col gap-0.5 border-b border-border py-4">
+                <span className="text-[15px] font-semibold">{item.title}</span>
+                <span className="text-[13px] text-secondary">{item.text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </main>
+      </div>
+
+      <footer className="flex flex-wrap justify-between gap-2 border-t border-border pt-5 text-[13px] text-secondary">
+        <span className="flex items-center gap-2"><LogoMark size={16} />Authorized college access only</span>
+        <span>Assessment environments are isolated simulations</span>
+      </footer>
     </div>
   )
 }
